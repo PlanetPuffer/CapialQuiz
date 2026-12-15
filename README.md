@@ -25,7 +25,7 @@ Requires Node.js and a running PostgreSQL server.
    npm install
    ```
 
-2. Create a database named `world` with two tables and load the CSV files from this repo:
+2. Create a database named `world` with two tables and load the CSV files from this repo. The DDL below is a minimal schema matching the CSV headers:
 
    ```sql
    CREATE TABLE capitals (id INT PRIMARY KEY, country TEXT, capital TEXT);
@@ -36,6 +36,8 @@ Requires Node.js and a running PostgreSQL server.
    \copy capitals FROM 'capitals.csv' CSV HEADER
    \copy flags FROM 'flags.csv' CSV HEADER
    ```
+
+   `index.js` pairs the `capitals` and `flags` rows by array index, so the two CSVs must stay in the same row order.
 
 3. Configure the connection:
 
