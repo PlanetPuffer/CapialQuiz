@@ -1,55 +1,74 @@
 # Capital City Quiz
 
-Capital City Quiz is an interactive web application designed to test and enhance users' knowledge of world capitals. It features a simple and user-friendly interface where users answer questions about the capitals of different countries. This project is built using Node.js, Express, PostgreSQL, and EJS for templating.
+A web quiz that shows a country and its flag and asks you to name the capital.
 
-## Features
-- **Database Integration:** Uses PostgreSQL to store and retrieve questions and country flags.
-- **Dynamic Question Generation:** Randomly selects a country and asks the user to identify its capital city.
-- **Score Tracking:** Keeps track of the user's total correct answers.
-- **Immediate Feedback:** Provides instant feedback on whether the provided answer is correct or incorrect.
-- **End Game Alert:** Alerts the user when they answer incorrectly, displaying the correct answer and their final score, with an option to restart the quiz.
+## What it does
 
-## Getting Started
+- Picks a random country from a Postgres table and shows its name and flag emoji.
+- Checks your answer, ignoring case and surrounding spaces, and adds to your score when correct.
+- Ends the game on the first wrong answer with an alert showing the correct capital and your final score, then offers a restart.
 
-### Prerequisites
+## Tech stack
 
-- Node.js
-- npm (Node Package Manager)
-- PostgreSQL
+- Node.js (ES modules) and Express
+- PostgreSQL via `pg`
+- EJS templates, plain CSS
+- `dotenv` for configuration
 
-### Installation
+## Running it
 
-1. **Clone the repository:**
+Requires Node.js and a running PostgreSQL server.
 
-   ```bash
-   git clone URL
-   cd WORKING_DIRECTORY
+1. Install dependencies:
+
+   ```
+   npm install
    ```
 
-2. **Install dependencies:**
+2. Create a database named `world` with two tables and load the CSV files from this repo:
 
-   ```bash
-   npm i
+   ```sql
+   CREATE TABLE capitals (id INT PRIMARY KEY, country TEXT, capital TEXT);
+   CREATE TABLE flags (id INT PRIMARY KEY, name TEXT, flag TEXT);
    ```
 
-3. **Set up the PostgreSQL database:**
+   ```
+   \copy capitals FROM 'capitals.csv' CSV HEADER
+   \copy flags FROM 'flags.csv' CSV HEADER
+   ```
 
-   - Ensure PostgreSQL is installed and running on your system.
-   - Create a new database named `world`.
-   - Import the provided csv files (capitals.csv and flags.csv) to set up the necessary tables and data.
+3. Configure the connection:
 
-4. **Configure the database connection:**
+   ```
+   cp .env.example .env
+   ```
 
-   Update the database connection configuration in the application code with your PostgreSQL user, password, and other relevant details.
+   Then edit `.env`:
 
-5. **Start the server:**
+   | Variable | Purpose |
+   |---|---|
+   | `PGHOST` | Postgres host |
+   | `PGPORT` | Postgres port |
+   | `PGUSER` | Postgres user |
+   | `PGPASSWORD` | Postgres password |
+   | `PGDATABASE` | Database name (`world`) |
 
-   ```bash
+   `.env` is gitignored.
+
+4. Start the server:
+
+   ```
    node index.js
    ```
 
-   The application should now be running on `http://localhost:3000`.
+   Open http://localhost:3000.
 
-## Usage
+## Project structure
 
-Navigate to `http://localhost:3000` in your browser to start the quiz. Enter your guess for the capital of the displayed country and submit your answer. The quiz will provide immediate feedback and update your score accordingly.
+```
+index.js        Express server, Postgres loading, quiz logic
+views/          EJS template
+public/         stylesheet and background image
+capitals.csv    country and capital data
+flags.csv       country and flag emoji data
+```
