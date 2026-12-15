@@ -1,6 +1,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import pg from "pg";
+import "dotenv/config";
 
 
 //express framework
@@ -8,16 +9,8 @@ const app = express();
 const port = 3000;
 
 
-// postgres database
-const db = new pg.Client({ //Update this based on your configuration
-  user: "postgres", 
-  host: "localhost",
-  database: "world",
-  password: "",
-  port: 5432,
-});
-
-
+// postgres database: connection settings come from PGHOST, PGPORT, PGUSER, PGPASSWORD and PGDATABASE (see .env.example)
+const db = new pg.Client();
 
 db.connect();
 
